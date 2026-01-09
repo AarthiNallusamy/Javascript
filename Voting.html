@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+        
+        body {
+            padding: 12px;
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 16px;
+            background-color: #e6f0ff; 
+            display:flex;
+            justify-content:flex-start;
+            align-items: center;
+            padding-left: 100px; 
+            background-image: url('bg(voting).jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: 100% 100%;
+        }
+
+        
+        .form {
+            text-align: left;
+            width: 350px;
+            padding: 25px 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+     
+        b {
+            display: block;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #003366;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        
+        input[type="radio"] {
+            margin-right: 5px;
+        }
+
+       
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0052cc;
+        }
+
+       
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+    <form id="voteForm" class="form">
+        <b>Online Voting Registration Form</b>
+
+        <label>First Name: </label>
+        <input type="text" id="fname" placeholder="Jhansi" required>
+
+        <label>Last Name: </label>
+        <input type="text" id="lname" placeholder="Rani" >
+
+        <label>Mobile No: </label>
+        <input type="text" id="number" placeholder="1234567890" maxlength="10" required>
+
+        <label>Date of Birth: </label>
+        <input type="date" id="dateofbirth" required>
+
+        <p>Gender</p>
+        <input type="radio" name="gender" required> Male<br>
+        <input type="radio" name="gender" required> Female<br>
+        <input type = "radio" name = "gender" required > Others<br>
+        <br>
+
+        <label>Voter ID: </label>
+        <input type="text" id="Id" maxlength = "10" required>
+
+        <button type="submit">Submit</button>
+
+        <p id="message"></p>
+    </form>
+
+    <script>
+        function calculateAge(dob) {
+            const birthDate = new Date(dob);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            let monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        document.getElementById("voteForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let dob = document.getElementById("dateofbirth").value;
+            let age = calculateAge(dob);
+            let message = document.getElementById("message");
+            let mobile = document.getElementById("number").value;
+            let VoteId = document.getElementById("Id").value;
+            let mobileValidate = /^[0-9]{10}$/;
+            let voterValidate = /^[A-z]{3}[0-9]{7}$/;
+
+            if (!mobileValidate.test(mobile)) {
+                message.style.color = "red";
+                message.innerText = "Invalid Mobile Number.";
+                return;
+            }
+            if(!voterValidate.test(VoteId))
+            {
+                message.style.color = "blue";
+                message.innerText = "Invalid VoterId. VoterId must not be Special characters";
+                return;
+            }
+            if (age < 18) {
+                message.style.color = "red";
+                message.innerText = "Not eligible to vote. Age must be 18 or above.";
+            } else {
+                message.style.color = "green";
+                message.innerText = "Registration Successful. Eligible to vote!";
+            }
+        });
+    </script>
+</body>
+</html>
